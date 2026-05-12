@@ -12,15 +12,12 @@ import java.time.LocalDate;
 public class Security {
     
     @Id
-    @GeneratedValue()
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
     private long securityId;
 
     @ManyToOne
     @JoinColumn(name = "portfolioId", referencedColumnName = "portfolioId", nullable = false)
     private Portfolio portfolio;
-
-    @Column(nullable = false)
-    private long portfolioId;
 
     @Column(nullable = false)
     private String name;
@@ -35,19 +32,19 @@ public class Security {
     private LocalDate purchaseDate;
 
     @Column(nullable = false)
-    private int quantitiy;
+    private int quantity;
 
     protected Security(){
 
     }
 
-    public Security(long portfolioId, String name, String category, float purchasePrice, LocalDate purchaseDate, int quantity) {
-        this.portfolioId = portfolioId;
+    public Security(Portfolio portfolio, String name, String category, float purchasePrice, LocalDate purchaseDate, int quantity) {
+        this.portfolio = portfolio;
         this.name = name;
         this.category = category;
         this.purchasePrice = purchasePrice;
         this.purchaseDate = purchaseDate;
-        this.quantitiy = quantity;
+        this.quantity = quantity;
     }
 
     public Long getSecurityId() {
@@ -55,11 +52,11 @@ public class Security {
     }
 
     public Long getPortfolioId() {
-        return portfolioId;
+        return portfolio.getPortfolioId();
     }
 
-    public void setPortfolioId(long portfolioId) {
-        this.portfolioId = portfolioId;
+    public void setPortfolioId(Portfolio portfolio) {
+        this.portfolio = portfolio;
     }
 
     public String getSecurityName() {
@@ -68,6 +65,14 @@ public class Security {
 
     public void setSecurityName(String name) {
         this.name = name;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 
     public float getPurchasePrice() {
@@ -86,4 +91,11 @@ public class Security {
         this.purchaseDate = purchaseDate;
     }
 
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
 }

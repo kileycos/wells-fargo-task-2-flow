@@ -52,6 +52,10 @@ public class Client {
         return clientId;
     }
 
+    public Advisor getAdvisor() {
+        return advisor;
+    }
+
     public Long getAdvisorId() {
         return advisor.getAdvisorId();
     }
